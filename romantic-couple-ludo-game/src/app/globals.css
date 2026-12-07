@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-script: var(--font-dancing), cursive;
+}
+
+:root {
+  --bg-blush-1: #fff0f5;
+  --bg-blush-2: #fff8fa;
+  --bg-blush-3: #fce4ef;
+  --mr-red: #e6244c;
+  --mr-red-deep: #a61131;
+  --mr-red-tint: #ffe7ed;
+  --mrs-pink: #f44e92;
+  --mrs-pink-deep: #b91c63;
+  --mrs-pink-tint: #ffeaf3;
+  --gold: #e7b966;
+  --plum-ink: #3a1525;
+  --plum-muted: #7a4b5f;
+}
+
+html,
+body {
+  min-height: 100dvh;
+  background: radial-gradient(circle at 12% 10%, #ffe0ec 0%, transparent 42%),
+    radial-gradient(circle at 88% 14%, #ffe8ee 0%, transparent 40%),
+    radial-gradient(circle at 50% 96%, #fbd7e8 0%, transparent 48%),
+    linear-gradient(180deg, #fff5f8 0%, #fff9fb 52%, #fdecf3 100%);
+  background-attachment: fixed;
+  color: var(--plum-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom thin romantic scrollbar */
+.rose-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.rose-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rose-scroll::-webkit-scrollbar-thumb {
+  background: rgba(244, 78, 146, 0.28);
+  border-radius: 9999px;
+}
+.rose-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 36, 76, 0.45);
+}
+
+/* Soft ambient floating hearts */
+@keyframes ambientDrift {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.92) rotate(-6deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.42;
+  }
+  82% {
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate3d(18px, -110px, 0) scale(1.06) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+.animate-ambient-heart {
+  animation: ambientDrift var(--dur, 14s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Floating reaction hearts & emojis */
+@keyframes reactionFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.35) rotate(var(--rot-start, -8deg));
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+    transform: translate3d(calc(var(--drift-x, 0px) * 0.2), -8vh, 0) scale(var(--peak-scale, 1.15))
+      rotate(var(--rot-mid, 8deg));
+  }
+  75% {
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 0px), -72vh, 0) scale(0.85)
+      rotate(var(--rot-end, -10deg));
+    opacity: 0;
+  }
+}
+
+.animate-reaction-float {
+  animation: reactionFloat var(--float-dur, 2.7s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--float-delay, 0s);
+}
+
+/* Banner pop-in */
+@keyframes softPop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-soft-pop {
+  animation: softPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Selectable Ludo token pulse & hop */
+@keyframes tokenReadyBounce {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-4px) scale(1.08);
+  }
+}
+
+.token-ready-bounce {
+  animation: tokenReadyBounce 0.9s ease-in-out infinite;
+}
+
+@keyframes tokenRingPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.token-ring-pulse {
+  animation: tokenRingPulse 1.25s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes captureBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-capture-burst {
+  animation: captureBurst 0.65s ease-out forwards;
+}
+
+@keyframes glowHeartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(230, 36, 76, 0.35));
+  }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 16px rgba(244, 78, 146, 0.6));
+  }
+}
+
+.animate-heartbeat {
+  animation: glowHeartbeat 1.8s ease-in-out infinite;
+}
+
+/* Authentic 3D Dice Cube */
+.dice-scene {
+  perspective: 340px;
+}
+
+.dice-cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1.18, 0.36, 1);
+}
+
+.dice-cube.rolling {
+  animation: diceTumble 0.56s linear infinite;
+}
+
+@keyframes diceTumble {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.06);
+  }
+  25% {
+    transform: rotateX(140deg) rotateY(90deg) rotateZ(45deg) scale(1.12);
+  }
+  50% {
+    transform: rotateX(260deg) rotateY(210deg) rotateZ(120deg) scale(1.08);
+  }
+  75% {
+    transform: rotateX(340deg) rotateY(310deg) rotateZ(240deg) scale(1.12);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg) scale(1.06);
+  }
+}
+
+.dice-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 13px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 15%;
+  gap: 6%;
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 6px rgba(159, 18, 57, 0.14);
+}
+
+.dice-face-1 {
+  transform: rotateY(0deg) translateZ(var(--dice-half, 26px));
+}
+.dice-face-2 {
+  transform: rotateY(90deg) translateZ(var(--dice-half, 26px));
+}
+.dice-face-3 {
+  transform: rotateX(90deg) translateZ(var(--dice-half, 26px));
+}
+.dice-face-4 {
+  transform: rotateX(-90deg) translateZ(var(--dice-half, 26px));
+}
+.dice-face-5 {
+  transform: rotateY(-90deg) translateZ(var(--dice-half, 26px));
+}
+.dice-face-6 {
+  transform: rotateY(180deg) translateZ(var(--dice-half, 26px));
+}
+
+/* Soft glass card surface */
+.romantic-glass {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(248, 198, 218, 0.72);
+  box-shadow: 0 12px 34px rgba(190, 24, 93, 0.08),
+    0 2px 8px rgba(230, 36, 76, 0.04);
+}
+
+.romantic-board-shadow {
+  box-shadow: 0 18px 46px rgba(185, 28, 99, 0.16),
+    0 4px 14px rgba(230, 36, 76, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+/* Subtle shimmer on center text banner */
+@keyframes shimmerGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 12px rgba(244, 78, 146, 0.25),
+      inset 0 0 10px rgba(255, 240, 246, 0.85);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(230, 36, 76, 0.42),
+      inset 0 0 14px rgba(255, 224, 236, 0.95);
+  }
+}
+
+.center-love-glow {
+  animation: shimmerGlow 3.2s ease-in-out infinite;
+}
